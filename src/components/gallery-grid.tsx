@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { type ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
 
 interface GalleryGridProps {
   images: ImagePlaceholder[];
@@ -22,11 +22,26 @@ export function GalleryGrid({ images }: GalleryGridProps) {
     setSelectedImage(null);
   };
 
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
     <>
-      <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+      <motion.div
+        className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4"
+        initial="hidden"
+        animate="visible"
+        transition={{ staggerChildren: 0.05 }}
+      >
         {images.map((image) => (
-          <div key={image.id} className="break-inside-avoid">
+          <motion.div
+            key={image.id}
+            variants={cardVariants}
+            className="break-inside-avoid"
+            layoutId={`card-${image.id}`}
+          >
             <Card
               className="overflow-hidden cursor-pointer group"
               onClick={() => openLightbox(image)}
@@ -45,28 +60,36 @@ export function GalleryGrid({ images }: GalleryGridProps) {
                 </div>
               </CardContent>
             </Card>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
-      <Dialog open={!!selectedImage} onOpenChange={(isOpen) => !isOpen && closeLightbox()}>
-        <DialogContent className="max-w-4xl w-full p-2 bg-transparent border-none shadow-none">
-          {selectedImage && (
-            <>
-              <DialogTitle className="sr-only">{selectedImage.description}</DialogTitle>
-              <div className="relative aspect-video w-full">
-                <Image
-                  src={selectedImage.imageUrl}
-                  alt={selectedImage.description}
-                  fill
-                  className="object-contain"
-                  data-ai-hint={selectedImage.imageHint}
-                />
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <AnimatePresence>
+        {selectedImage && (
+          <Dialog open={!!selectedImage} onOpenChange={(isOpen) => !isOpen && closeLightbox()}>
+            <DialogContent className="max-w-4xl w-full p-2 bg-transparent border-none shadow-none">
+              <motion.div
+                layoutId={`card-${selectedImage.id}`}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.3 }}
+              >
+                  <DialogTitle className="sr-only">{selectedImage.description}</DialogTitle>
+                  <div className="relative aspect-video w-full">
+                    <Image
+                      src={selectedImage.imageUrl}
+                      alt={selectedImage.description}
+                      fill
+                      className="object-contain"
+                      data-ai-hint={selectedImage.imageHint}
+                    />
+                  </div>
+              </motion.div>
+            </DialogContent>
+          </Dialog>
+        )}
+      </AnimatePresence>
     </>
   );
 }
