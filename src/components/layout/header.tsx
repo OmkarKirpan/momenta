@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 import { navLinks } from '@/lib/data';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export function Header() {
   const pathname = usePathname();
@@ -53,7 +54,7 @@ export function Header() {
           </SheetTrigger>
           <SheetContent side="left">
             <SheetHeader className="border-b pb-4">
-               <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+               <SheetTitle>Menu</SheetTitle>
                 <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
                   <Logo />
                 </Link>
@@ -84,9 +85,12 @@ export function Header() {
                 <Logo />
             </Link>
           </div>
-          <Button asChild>
-            <Link href="/contact">Contact Us</Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button asChild>
+              <Link href="/contact">Contact Us</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </motion.header>
