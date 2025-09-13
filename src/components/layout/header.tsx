@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 import { navLinks } from '@/lib/data';
@@ -52,12 +52,13 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left">
-            <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between border-b pb-4">
+            <SheetHeader className="border-b pb-4">
+               <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                 <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
                   <Logo />
                 </Link>
-              </div>
+            </SheetHeader>
+            <div className="flex flex-col h-full">
               <nav className="flex flex-col space-y-4 mt-6">
                 {navLinks.map((link) => (
                   <Link
