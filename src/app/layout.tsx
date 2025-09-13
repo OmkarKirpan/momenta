@@ -3,6 +3,7 @@ import './globals.css';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
+import { WhatsAppWidget } from '@/components/whatsapp-widget';
 
 export const metadata: Metadata = {
   title: 'PixelPro Folio',
@@ -26,6 +27,7 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <Footer />
         <Toaster />
+        <WhatsAppWidget />
       </body>
     </html>
   );
