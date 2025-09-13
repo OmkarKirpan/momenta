@@ -29,6 +29,7 @@ export const Card = React.memo(
         alt={card.title}
         fill
         className="object-cover absolute inset-0"
+        data-ai-hint={card.dataAiHint}
       />
       <div
         className={cn(
@@ -49,6 +50,7 @@ Card.displayName = "Card";
 type Card = {
   title: string;
   src: string;
+  dataAiHint?: string;
 };
 
 export function FocusCards({ cards }: { cards: Card[] }) {
