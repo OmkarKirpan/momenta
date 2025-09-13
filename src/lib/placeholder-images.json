@@ -1,3 +1,136 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A stunning mountain landscape at sunset.",
+      "imageUrl": "https://picsum.photos/seed/100/1920/1080",
+      "imageHint": "mountain landscape"
+    },
+    {
+      "id": "author-portrait",
+      "description": "Portrait of the photographer.",
+      "imageUrl": "https://picsum.photos/seed/101/600/800",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "project-urban-cover",
+      "description": "A bustling city street at night.",
+      "imageUrl": "https://picsum.photos/seed/102/800/600",
+      "imageHint": "city night"
+    },
+    {
+      "id": "project-nature-cover",
+      "description": "A serene forest with sunbeams.",
+      "imageUrl": "https://picsum.photos/seed/103/800/600",
+      "imageHint": "forest sunbeams"
+    },
+    {
+      "id": "project-portraits-cover",
+      "description": "A striking black and white portrait.",
+      "imageUrl": "https://picsum.photos/seed/104/800/600",
+      "imageHint": "portrait monochrome"
+    },
+    {
+      "id": "urban-1",
+      "description": "Skyscrapers reflecting in a puddle.",
+      "imageUrl": "https://picsum.photos/seed/105/800/600",
+      "imageHint": "city reflection"
+    },
+    {
+      "id": "urban-2",
+      "description": "Graffiti on a brick wall.",
+      "imageUrl": "https://picsum.photos/seed/106/600/800",
+      "imageHint": "graffiti wall"
+    },
+    {
+      "id": "urban-3",
+      "description": "Yellow taxi cab in motion.",
+      "imageUrl": "https://picsum.photos/seed/107/800/600",
+      "imageHint": "taxi city"
+    },
+    {
+      "id": "nature-1",
+      "description": "Close up of a dew-covered leaf.",
+      "imageUrl": "https://picsum.photos/seed/108/800/600",
+      "imageHint": "leaf dew"
+    },
+    {
+      "id": "nature-2",
+      "description": "A powerful waterfall.",
+      "imageUrl": "https://picsum.photos/seed/109/600/800",
+      "imageHint": "waterfall powerful"
+    },
+    {
+      "id": "nature-3",
+      "description": "A field of wildflowers.",
+      "imageUrl": "https://picsum.photos/seed/110/800/600",
+      "imageHint": "wildflowers field"
+    },
+    {
+      "id": "portrait-1",
+      "description": "An elderly man with a thoughtful expression.",
+      "imageUrl": "https://picsum.photos/seed/111/600/800",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "portrait-2",
+      "description": "A child laughing.",
+      "imageUrl": "https://picsum.photos/seed/112/800/600",
+      "imageHint": "child laughing"
+    },
+    {
+      "id": "portrait-3",
+      "description": "A woman looking over her shoulder.",
+      "imageUrl": "https://picsum.photos/seed/113/600/800",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Architectural detail of a modern building.",
+      "imageUrl": "https://picsum.photos/seed/114/800/600",
+      "imageHint": "modern architecture"
+    },
+    {
+      "id": "gallery-2",
+      "description": "A macro shot of an insect.",
+      "imageUrl": "https://picsum.photos/seed/115/800/600",
+      "imageHint": "insect macro"
+    },
+    {
+      "id": "gallery-3",
+      "description": "An empty beach at dawn.",
+      "imageUrl": "https://picsum.photos/seed/116/800/600",
+      "imageHint": "beach dawn"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A street performer entertaining a crowd.",
+      "imageUrl": "https://picsum.photos/seed/117/600/800",
+      "imageHint": "street performer"
+    },
+    {
+      "id": "gallery-5",
+      "description": "A plate of gourmet food.",
+      "imageUrl": "https://picsum.photos/seed/118/800/600",
+      "imageHint": "gourmet food"
+    },
+    {
+      "id": "gallery-6",
+      "description": "Long exposure of city traffic.",
+      "imageUrl": "https://picsum.photos/seed/119/800/600",
+      "imageHint": "traffic long-exposure"
+    },
+    {
+      "id": "gallery-7",
+      "description": "A majestic eagle in flight.",
+      "imageUrl": "https://picsum.photos/seed/120/800/600",
+      "imageHint": "eagle flight"
+    },
+    {
+      "id": "gallery-8",
+      "description": "Starry night sky over a desert.",
+      "imageUrl": "https://picsum.photos/seed/121/800/600",
+      "imageHint": "night sky"
+    }
+  ]
 }

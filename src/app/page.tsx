@@ -1,3 +1,93 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
+import { projects } from '@/lib/data';
+import { ArrowRight } from 'lucide-react';
+
 export default function Home() {
-  return <></>;
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-1');
+  const featuredProjects = projects.slice(0, 3);
+
+  const getImage = (id: string): ImagePlaceholder | undefined => {
+    return PlaceHolderImages.find(p => p.id === id);
+  }
+
+  return (
+    <div className="flex flex-col">
+      <section className="relative h-[80vh] w-full flex items-center justify-center text-center text-white overflow-hidden">
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 flex flex-col items-center max-w-4xl mx-auto px-4">
+          <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl tracking-tight text-balance">
+            PixelPro Folio
+          </h1>
+          <p className="mt-4 text-lg md:text-xl max-w-2xl text-balance">
+            Capturing the world&apos;s beauty, one frame at a time. A professional portfolio showcasing moments frozen in time.
+          </p>
+          <Button asChild size="lg" className="mt-8 bg-accent hover:bg-accent/80 text-accent-foreground">
+            <Link href="/gallery">
+              Explore Gallery
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-4xl md:text-5xl">Featured Projects</h2>
+            <p className="mt-2 text-muted-foreground max-w-xl mx-auto">
+              A glimpse into our curated collections, each telling a unique story.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredProjects.map((project) => {
+              const coverImage = getImage(project.coverImageId);
+              return (
+                <Link href={`/projects/${project.slug}`} key={project.slug}>
+                  <Card className="overflow-hidden group transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-2xl">
+                    <CardContent className="p-0">
+                      <div className="relative h-64 w-full">
+                        {coverImage && (
+                           <Image
+                            src={coverImage.imageUrl}
+                            alt={coverImage.description}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            data-ai-hint={coverImage.imageHint}
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                        <div className="absolute bottom-0 left-0 p-4">
+                          <h3 className="font-headline text-2xl text-white">{project.title}</h3>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+           <div className="text-center mt-12">
+            <Button asChild variant="outline">
+              <Link href="/projects">View All Projects</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }
