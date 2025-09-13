@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { type ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -52,15 +52,18 @@ export function GalleryGrid({ images }: GalleryGridProps) {
       <Dialog open={!!selectedImage} onOpenChange={(isOpen) => !isOpen && closeLightbox()}>
         <DialogContent className="max-w-4xl w-full p-2 bg-transparent border-none shadow-none">
           {selectedImage && (
-            <div className="relative aspect-video w-full">
-              <Image
-                src={selectedImage.imageUrl}
-                alt={selectedImage.description}
-                fill
-                className="object-contain"
-                data-ai-hint={selectedImage.imageHint}
-              />
-            </div>
+            <>
+              <DialogTitle className="sr-only">{selectedImage.description}</DialogTitle>
+              <div className="relative aspect-video w-full">
+                <Image
+                  src={selectedImage.imageUrl}
+                  alt={selectedImage.description}
+                  fill
+                  className="object-contain"
+                  data-ai-hint={selectedImage.imageHint}
+                />
+              </div>
+            </>
           )}
         </DialogContent>
       </Dialog>
