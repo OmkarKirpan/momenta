@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { projects } from '@/lib/data';
 import { ArrowRight } from 'lucide-react';
+import FocusCardsDemo from '@/components/focus-cards-demo';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-1');
@@ -46,7 +47,7 @@ export default function Home() {
             PixelPro Folio
           </h1>
           <p className="mt-4 text-lg md:text-xl max-w-2xl text-balance">
-            Capturing the world&apos;s beauty, one frame at a time. A professional portfolio showcasing moments frozen in time.
+            Capturing the world's beauty, one frame at a time. A professional portfolio showcasing moments frozen in time.
           </p>
           <Button asChild size="lg" className="mt-8 bg-accent hover:bg-accent/80 text-accent-foreground">
             <Link href="/gallery">
@@ -117,6 +118,25 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <motion.div 
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="font-headline text-4xl md:text-5xl">More to Explore</h2>
+            <p className="mt-2 text-muted-foreground max-w-xl mx-auto">
+              Hover over the cards to see the magic.
+            </p>
+          </motion.div>
+          <FocusCardsDemo />
+        </div>
+      </section>
+
     </div>
   );
 }
