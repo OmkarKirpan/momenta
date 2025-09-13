@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 export const Card = React.memo(
   ({
@@ -10,17 +12,21 @@ export const Card = React.memo(
     index,
     hovered,
     setHovered,
+    onClick,
   }: {
     card: any;
     index: number;
     hovered: number | null;
     setHovered: React.Dispatch<React.SetStateAction<number | null>>;
+    onClick: () => void;
   }) => (
-    <div
+    <motion.div
+      layoutId={`focus-card-${index}`}
       onMouseEnter={() => setHovered(index)}
       onMouseLeave={() => setHovered(null)}
+      onClick={onClick}
       className={cn(
-        "rounded-lg relative bg-gray-100 dark:bg-neutral-900 overflow-hidden h-60 md:h-96 w-full transition-all duration-300 ease-out",
+        "rounded-lg relative bg-gray-100 dark:bg-neutral-900 overflow-hidden h-60 md:h-96 w-full transition-all duration-300 ease-out cursor-pointer",
         hovered !== null && hovered !== index && "blur-sm scale-[0.98]"
       )}
     >
@@ -41,7 +47,7 @@ export const Card = React.memo(
           {card.title}
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 );
 
@@ -55,18 +61,57 @@ type Card = {
 
 export function FocusCards({ cards }: { cards: Card[] }) {
   const [hovered, setHovered] = useState<number | null>(null);
+  const [selectedCard, setSelectedCard] = useState<{card: Card, index: number} | null>(null);
+
+  const openLightbox = (card: Card, index: number) => {
+    setSelectedCard({card, index});
+  };
+
+  const closeLightbox = () => {
+    setSelectedCard(null);
+  };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto md:px-8 w-full">
-      {cards.map((card, index) => (
-        <Card
-          key={card.title}
-          card={card}
-          index={index}
-          hovered={hovered}
-          setHovered={setHovered}
-        />
-      ))}
-    </div>
+    <>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto md:px-8 w-full">
+        {cards.map((card, index) => (
+          <Card
+            key={card.title}
+            card={card}
+            index={index}
+            hovered={hovered}
+            setHovered={setHovered}
+            onClick={() => openLightbox(card, index)}
+          />
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {selectedCard && (
+          <Dialog open={!!selectedCard} onOpenChange={(isOpen) => !isOpen && closeLightbox()}>
+            <DialogContent className="max-w-5xl w-full p-2 bg-transparent border-none shadow-none">
+              <motion.div
+                layoutId={`focus-card-${selectedCard.index}`}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.3 }}
+              >
+                  <DialogTitle className="sr-only">{selectedCard.card.title}</DialogTitle>
+                  <div className="relative aspect-video w-full">
+                    <Image
+                      src={selectedCard.card.src}
+                      alt={selectedCard.card.title}
+                      fill
+                      className="object-contain"
+                      data-ai-hint={selectedCard.card.dataAiHint}
+                    />
+                  </div>
+              </motion.div>
+            </DialogContent>
+          </Dialog>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
