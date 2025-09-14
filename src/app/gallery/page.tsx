@@ -1,10 +1,9 @@
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { ParallaxScroll } from '@/components/ui/parallax-scroll';
 
 export default function GalleryPage() {
-  const images = PlaceHolderImages.filter(img => !['hero-1', 'author-portrait'].includes(img.id));
-  const imageUrls = images.map(img => img.imageUrl);
-
+  const images: ImagePlaceholder[] = PlaceHolderImages.filter(img => !['hero-1', 'author-portrait'].includes(img.id));
+  
   return (
     <div>
       <div className="container mx-auto px-4 pt-16">
@@ -15,7 +14,7 @@ export default function GalleryPage() {
           </p>
         </div>
       </div>
-      <ParallaxScroll images={imageUrls} />
+      <ParallaxScroll images={images} />
     </div>
   );
 }
