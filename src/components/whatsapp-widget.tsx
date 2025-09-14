@@ -25,7 +25,7 @@ function WhatsAppIcon() {
 
 export function WhatsAppWidget() {
   // Replace with your actual phone number in international format (without + or spaces)
-  const phoneNumber = '1234567890';
+  const phoneNumber = '919172447265';
   const message = "Hello! I'd like to book a photography session.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
