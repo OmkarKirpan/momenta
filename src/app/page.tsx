@@ -10,6 +10,7 @@ import { projects } from '@/lib/data';
 import { ArrowRight } from 'lucide-react';
 import FocusCardsDemo from '@/components/focus-cards-demo';
 import AnimatedTestimonialsDemo from '@/components/animated-testimonials-demo';
+import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-1');
@@ -119,6 +120,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="py-12">
+        <div className="container mx-auto">
+            <Separator />
+        </div>
+      </div>
 
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
