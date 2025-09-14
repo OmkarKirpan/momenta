@@ -7,7 +7,7 @@ import { WhatsAppWidget } from '@/components/whatsapp-widget';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'PixelPro Folio',
+  title: 'The Momenta Photography',
   description: 'A professional portfolio for photographers.',
 };
 

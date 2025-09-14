@@ -79,11 +79,11 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-center gap-4">
                     <Phone className="h-6 w-6 text-primary"/>
-                    <a href="tel:+1234567890" className="hover:text-primary transition-colors">+1 (234) 567-890</a>
+                    <a href="tel:09172447265" className="hover:text-primary transition-colors">091724 47265</a>
                 </div>
                 <div className="flex items-center gap-4">
                     <MapPin className="h-6 w-6 text-primary"/>
-                    <span>123 Photo Lane, Artville, USA</span>
+                    <span>At post. Mathani, Ta.Mouda, Dist, Nagpur, Maharashtra 441104</span>
                 </div>
             </div>
         </div>
